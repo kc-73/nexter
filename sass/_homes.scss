@@ -1,6 +1,7 @@
 .homes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+
   // background-color: $color-secondary;
   grid-column: center-start / center-end;
   gap: 7rem;
@@ -10,6 +11,7 @@
 .home {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  row-gap: 3.5rem;
   background-color: $color-grey-light-1;
 
   &__img {
@@ -29,26 +31,39 @@
   }
 
   &__name {
-    grid-column: 1 / -1;
+    z-index: 3;
+    grid-area: 1 / 1 / 2 / -1;
+    place-self: end center;
+    width: 80%;
     padding: 1.25rem;
     font-family: $font-display;
     font-size: 1.6rem;
+    font-weight: 400;
     color: #fff;
     text-align: center;
     background-color: $color-secondary;
+    transform: translateY(50%);
+  }
+
+  &__location,
+  &__rooms {
+    margin-top: 2.5rem;
   }
 
   &__location,
   &__rooms,
   &__area,
   &__price {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-left: 2rem;
+    font-size: 1.5rem;
+
     svg {
       width: 2rem;
       height: 2rem;
       fill: $color-primary;
-    }
-
-    p {
     }
   }
 
