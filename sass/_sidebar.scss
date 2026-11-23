@@ -1,5 +1,38 @@
 .sidebar {
+  display: flex;
   grid-row: 1 / -1;
   grid-column: sidebar-start / sidebar-end;
+  justify-content: center;
   background-color: $color-primary;
+}
+
+.nav-btn {
+  --line-color: #{$color-white};
+  --line-thickness: 2px;
+  --line-gap: 1.5rem;
+
+  position: relative;
+  width: 4.5rem;
+  height: var(--line-thickness);
+  margin-top: 4rem;
+  background-color: var(--line-color);
+  border: 0;
+  border-radius: 0;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline: 0; // 幅は親に合わせる
+    height: 100%; // 太さも親に合わせる
+    content: "";
+    background-color: inherit;
+  }
+
+  &::before {
+    top: calc(-1 * var(--line-gap));
+  }
+
+  &::after {
+    top: var(--line-gap);
+  }
 }
