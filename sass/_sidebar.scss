@@ -4,6 +4,13 @@
   grid-column: sidebar-start / sidebar-end;
   justify-content: center;
   background-color: $color-primary;
+
+  @media (width <= $bp-large) {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: flex-end;
+  }
 }
 
 .nav-btn {
@@ -34,5 +41,12 @@
 
   &::after {
     top: var(--line-gap);
+  }
+
+  @media (width <= $bp-large) {
+    --line-gap: 1.2rem;
+
+    margin-top: 0;
+    margin-right: 3rem;
   }
 }
